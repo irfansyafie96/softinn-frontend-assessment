@@ -1,59 +1,72 @@
-# HotelBooking
+# Hotel Room Booking Engine
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
+This project is a high-quality Hotel Room Booking Engine built as part of a technical assessment for a Junior Front-end Developer position. It demonstrates proficiency in modern Angular, clean architecture, and user-centric design.
 
-## Development server
+## How to Run the Application
 
-To start a local development server, run:
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repository-url>
+   cd hotel-booking
+   ```
 
-```bash
-ng serve
-```
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+3. **Start the development server:**
+   ```bash
+   ng serve
+   ```
 
-## Code scaffolding
+4. **Access the application:**
+   Open your browser and navigate to `http://localhost:4200/`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+## Tech Stack
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Framework:** Angular 17.3.12 (using Standalone Components)
+- **Styling:** Bootstrap 5 (Customized utility classes)
+- **State Management:** RxJS & LocalStorage
+- **Language:** TypeScript (Strict mode)
 
-```bash
-ng generate --help
-```
+---
 
-## Building
+## Architectural Decisions
 
-To build the project run:
+### 1. Component-Based Architecture
+The application is modularized to ensure the code is maintainable and scalable:
+- **RoomListComponent:** Handles layout, orchestration, and filtering logic.
+- **RoomCardComponent:** A pure presentational component for room display.
+- **BookingModalComponent:** Centered form modal for capturing guest details.
+- **ToastComponent:** A global, compact notification system.
 
-```bash
-ng build
-```
+### 2. Service-Oriented Persistence
+- **RoomService:** Simulates a REST API with RxJS. I implemented LocalStorage Persistence to ensure that booking data remains intact after page refreshes.
+- **ToastService:** Decoupled notification management using BehaviorSubject.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### 3. Modern Angular Features
+- **New Control Flow:** Used @for, @if, and @empty for efficient template rendering.
+- **ViewChild & Input/Output:** Demonstrated clean parent-child communication patterns.
 
-## Running unit tests
+---
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Key Features
 
-```bash
-ng test
-```
+- **Visual Room Grid:** High-quality images for each room type with responsive Bootstrap cards.
+- **Smart Filtering:** Users can filter rooms by type (Single, Double, Suite) with a dynamic "No rooms found" state.
+- **State Persistence:** All bookings are saved to the browser's local storage.
+- **Reset Functionality:** A built-in "Reset Data" feature to restore the mock data to its original state for testing purposes.
+- **Professional Notifications:** Custom-styled, compact toast notifications for feedback on bookings and system resets.
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## Assessment Requirements Met
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [x] **Core:** Room listing, Booking Modal, Success Notifications.
+- [x] **Bonus:** Reactive patterns, modular components, custom UI elements.
+- [x] **Bonus:** Filtering by room type.
+- [x] **Bonus:** LocalStorage persistence.
+- [x] **UX:** Centered modals, responsive layout, and interactive states.

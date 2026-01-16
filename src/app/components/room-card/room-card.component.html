@@ -1,0 +1,30 @@
+<div class="card h-100 shadow-sm overflow-hidden">
+  <!-- Room Image -->
+  <img 
+    [src]="room.imageUrl || 'https://placehold.co/600x400?text=No+Image'" 
+    class="card-img-top" 
+    [alt]="'Room ' + room.roomName"
+    style="height: 200px; object-fit: cover;"
+  >
+
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start mb-2">
+      <h5 class="card-title mb-0">Room {{ room.roomName }}</h5>
+      <span class="badge" [ngClass]="room.isAvailable ? 'bg-success' : 'bg-danger'">
+        {{ room.isAvailable ? 'Available' : 'Booked' }}
+      </span>
+    </div>
+    
+    <h6 class="card-subtitle mb-3 text-muted">{{ room.type }}</h6>
+    <p class="card-text text-primary fw-bold fs-4 mb-0">RM{{ room.price }} <small class="text-muted fw-normal" style="font-size: 0.8rem">/ night</small></p>
+  </div>
+
+  <div class="card-footer bg-white border-top-0 pb-3">
+    <button 
+      class="btn btn-primary w-100 py-2 shadow-sm" 
+      [disabled]="!room.isAvailable"
+      (click)="onBookClick()">
+      Book Now
+    </button>
+  </div>
+</div>

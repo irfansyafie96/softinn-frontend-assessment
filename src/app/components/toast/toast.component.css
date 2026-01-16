@@ -1,0 +1,34 @@
+.toast-container {
+  z-index: 2000;
+}
+
+.toast {
+  width: auto !important; /* Make it compact */
+  min-width: 200px;
+  border-width: 2px !important;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3) !important;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* Darker backgrounds for better text contrast */
+.toast.bg-success {
+  background-color: #198754 !important; /* Bootstrap Success */
+  border-color: #0d4d31 !important;
+}
+
+.toast.bg-danger {
+  background-color: #dc3545 !important; /* Bootstrap Danger */
+  border-color: #7a1c25 !important;
+}
+
+.toast.bg-info {
+  background-color: #055160 !important; /* Much darker info blue for white text visibility */
+  border-color: #022b33 !important;
+}
+
+.toast-body {
+  font-weight: 500;
+  padding: 0.75rem 1.25rem;
+  white-space: nowrap; /* Keep it compact on one line */
+}

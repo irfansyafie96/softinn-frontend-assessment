@@ -1,0 +1,75 @@
+<!-- The Modal Backdrop & Container -->
+<div
+  class="modal fade"
+  id="bookingModal"
+  tabindex="-1"
+  aria-labelledby="modalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <!-- Header -->
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalLabel">Book Room {{ roomId }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Body (The Form) -->
+      <div class="modal-body">
+        <form (ngSubmit)="onSubmit()">
+          <!-- Guest Name -->
+          <div class="mb-3">
+            <label for="guestName" class="form-label">Guest Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="guestName"
+              [(ngModel)]="guestName"
+              name="guestName"
+              required
+            />
+          </div>
+
+          <!-- Check-in Date -->
+          <div class="mb-3">
+            <label for="checkIn" class="form-label">Check-in Date</label>
+            <input
+              type="date"
+              class="form-control"
+              id="checkIn"
+              [(ngModel)]="checkInDate"
+              name="checkInDate"
+              required
+            />
+          </div>
+
+          <!-- Check-out Date -->
+          <div class="mb-3">
+            <label for="checkOut" class="form-label">Check-out Date</label>
+            <input
+              type="date"
+              class="form-control"
+              id="checkOut"
+              [(ngModel)]="checkOutDate"
+              name="checkOutDate"
+              required
+            />
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer (Actions) -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="onSubmit()"
+          [disabled]="!guestName || !checkInDate || !checkOutDate"
+        >
+          Confirm Booking
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

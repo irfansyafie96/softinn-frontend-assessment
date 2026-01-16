@@ -1,0 +1,62 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-center mb-0">Available Hotel Rooms</h2>
+    <button class="btn btn-outline-danger btn-sm" (click)="onReset()">
+      Reset Data
+    </button>
+  </div>
+
+  <!-- Filter Buttons -->
+  <div class="d-flex justify-content-center mb-5">
+    <div class="btn-group shadow-sm" role="group" aria-label="Room Filter">
+      <button 
+        type="button" 
+        class="btn" 
+        [class.btn-primary]="filterType === 'All'" 
+        [class.btn-outline-primary]="filterType !== 'All'"
+        (click)="setFilter('All')">
+        All Rooms
+      </button>
+      <button 
+        type="button" 
+        class="btn" 
+        [class.btn-primary]="filterType === 'Single'" 
+        [class.btn-outline-primary]="filterType !== 'Single'"
+        (click)="setFilter('Single')">
+        Single
+      </button>
+      <button 
+        type="button" 
+        class="btn" 
+        [class.btn-primary]="filterType === 'Double'" 
+        [class.btn-outline-primary]="filterType !== 'Double'"
+        (click)="setFilter('Double')">
+        Double
+      </button>
+      <button 
+        type="button" 
+        class="btn" 
+        [class.btn-primary]="filterType === 'Suite'" 
+        [class.btn-outline-primary]="filterType !== 'Suite'"
+        (click)="setFilter('Suite')">
+        Suite
+      </button>
+    </div>
+  </div>
+
+  <div class="row">
+    @for (room of rooms; track room.id) {
+    <div class="col-md-4 mb-4">
+      <app-room-card [room]="room" (book)="onBookRoom($event)"> </app-room-card>
+    </div>
+    }
+    @empty {
+      <div class="col-12 text-center py-5">
+        <h4 class="text-muted">No rooms found for this category.</h4>
+      </div>
+    }
+  </div>
+</div>
+
+<app-booking-modal [roomId]="selectedRoomId" (bookingConfirmed)="handleBooking($event)">
+</app-booking-modal>
